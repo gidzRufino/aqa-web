@@ -1,0 +1,52 @@
+---
+const services = [
+  {
+    title: "Web Development",
+    description: "Premium responsive websites built for performance and conversion."
+  },
+  {
+    title: "Brand Strategy",
+    description: "Position your company with strong visual identity and messaging."
+  },
+  {
+    title: "Digital Marketing",
+    description: "Scale faster using SEO, ads, automation, and growth systems."
+  },
+  {
+    title: "UI/UX Design",
+    description: "Beautiful user experiences that improve engagement and trust."
+  }
+];
+---
+
+<section id="services" class="py-28">
+  <div class="container mx-auto px-6">
+
+    <div class="text-center max-w-3xl mx-auto">
+      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-blue-600">
+        Services
+      </p>
+
+      <h2 class="text-4xl md:text-5xl font-black mt-4">
+        Solutions Designed For Modern Companies
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mt-16">
+      {
+        services.map((service) => (
+          <div class="rounded-3xl border border-slate-200 p-8 hover:shadow-xl transition">
+            <h3 class="text-xl font-bold mb-4">
+              {service.title}
+            </h3>
+
+            <p class="text-slate-600 leading-relaxed">
+              {service.description}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+
+  </div>
+</section>

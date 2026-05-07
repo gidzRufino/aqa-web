@@ -1,0 +1,173 @@
+<section id="product" class="product-showcase">
+    <div class="container">
+  
+      <div class="product-grid">
+  
+        <!-- LEFT -->
+        <div class="product-content">
+          <p class="eyebrow">PRODUCT EXPERIENCE</p>
+  
+          <h2 class="section-title">
+            Built for Decision Makers.
+            <span>Designed for Daily Execution.</span>
+          </h2>
+  
+          <p class="section-subtitle">
+            From principals to registrars to CFOs, every stakeholder gets
+            real-time visibility and actionable workflows from a single source
+            of truth.
+          </p>
+  
+          <div class="product-points">
+            <div class="point">
+              <strong>Real-time Executive Dashboards</strong>
+              <span>Monitor institutional performance instantly.</span>
+            </div>
+  
+            <div class="point">
+              <strong>Automated Approval Systems</strong>
+              <span>Reduce operational friction across departments.</span>
+            </div>
+  
+            <div class="point">
+              <strong>Cross-Department Visibility</strong>
+              <span>End silos and centralize accountability.</span>
+            </div>
+          </div>
+        </div>
+  
+        <!-- RIGHT -->
+        <div class="product-visual">
+  
+          <div class="platform-window glass-card">
+  
+            <div class="window-top">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+  
+            <div class="window-body">
+  
+              <div class="chart glass-card">
+                <h4>Revenue Growth</h4>
+                <div class="bars">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+              </div>
+  
+              <div class="summary glass-card">
+                <h4>Enrollment</h4>
+                <strong>+32%</strong>
+              </div>
+  
+            </div>
+  
+          </div>
+  
+        </div>
+  
+      </div>
+  
+    </div>
+  </section>
+  
+  <style>
+  .product-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: center;
+  }
+  
+  .product-points {
+    margin-top: 36px;
+    display: grid;
+    gap: 22px;
+  }
+  
+  .point strong {
+    display: block;
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+  
+  .point span {
+    color: var(--muted);
+  }
+  
+  .platform-window {
+    padding: 28px;
+    border-radius: 30px;
+  }
+  
+  .window-top {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  
+  .window-top span {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+  }
+  
+  .window-body {
+    display: grid;
+    gap: 20px;
+  }
+  
+  .chart,
+  .summary {
+    padding: 28px;
+    border-radius: 24px;
+  }
+  
+  .chart h4,
+  .summary h4 {
+    color: var(--muted);
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  
+  .summary strong {
+    font-size: 2.4rem;
+    font-weight: 800;
+  }
+  
+  .bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    height: 160px;
+  }
+  
+  .bars span {
+    flex: 1;
+    border-radius: 14px 14px 0 0;
+    background: linear-gradient(
+      180deg,
+      #7c5cff,
+      #00d4ff
+    );
+  }
+  
+  .bars span:nth-child(1) { height: 40%; }
+  .bars span:nth-child(2) { height: 60%; }
+  .bars span:nth-child(3) { height: 85%; }
+  .bars span:nth-child(4) { height: 70%; }
+  .bars span:nth-child(5) { height: 95%; }
+  
+  @media (max-width: 992px) {
+    .product-grid {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+  }
+  </style>

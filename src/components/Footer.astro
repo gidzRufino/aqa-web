@@ -1,0 +1,122 @@
+---
+import { getFooter } from "../lib/queries";
+
+const footer = await getFooter();
+---
+<footer class="footer">
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <!-- BRAND -->
+      <div class="footer-brand">
+        <a href="/" class="logo">
+          <img
+            src="/assets/images/aqademix_smis.png"
+            alt={footer?.brandName || "AQADEMIX"}
+            class="footer-logo"
+          />
+        </a>
+      
+        <p>
+          {footer?.brandDescription || ""}
+        </p>
+      </div>
+
+      <!-- PLATFORM -->
+      <div class="footer-links">
+        <h4>Platform</h4>
+
+        {footer?.platformLinks?.map(link => (
+          <a href={link.href}>
+            {link.label}
+          </a>
+        ))}
+      </div>
+
+      <!-- COMPANY -->
+      <div class="footer-links">
+        <h4>Company</h4>
+
+        {footer?.companyLinks?.map(link => (
+          <a href={link.href}>
+            {link.label}
+          </a>
+        ))}
+      </div>
+
+      <!-- LEGAL -->
+      <div class="footer-links">
+        <h4>Legal</h4>
+
+        {footer?.legalLinks?.map(link => (
+          <a href={link.href}>
+            {link.label}
+          </a>
+        ))}
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      {footer?.copyright || "© 2026 AQADEMIX"}
+    </div>
+
+  </div>
+</footer>
+
+<style>
+.footer {
+  padding: 120px 0 40px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 56px;
+}
+
+.footer-brand p {
+  margin-top: 24px;
+  color: var(--muted);
+  max-width: 420px;
+  line-height: 1.8;
+}
+
+.footer-links h4 {
+  margin-bottom: 20px;
+  font-size: 1rem;
+}
+
+.footer-links a {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--muted);
+  transition: 0.3s;
+}
+
+.footer-links a:hover {
+  color: white;
+}
+
+.footer-bottom {
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 992px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.footer-logo {
+  height: 48px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+</style>

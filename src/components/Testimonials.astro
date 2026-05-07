@@ -1,0 +1,111 @@
+<section id="testimonials" class="testimonials">
+  <div class="container">
+
+    <div class="section-head">
+      <p class="eyebrow">CLIENT RESULTS</p>
+
+      <h2 class="section-title">
+        Trusted by Institutions
+        <span>That Need Real Scale</span>
+      </h2>
+
+      <p class="section-subtitle">
+        Leadership teams choose AQADEMIX because operational clarity
+        directly impacts institutional growth and long-term sustainability.
+      </p>
+    </div>
+
+    <div class="testimonial-grid">
+
+      <div class="testimonial-card glass-card">
+        <p>
+          “We reduced reporting time from weeks to hours.
+          Leadership finally has visibility across every department.”
+        </p>
+
+        <div class="author">
+          <strong>Maria Santos</strong>
+          <span>VP for Administration</span>
+        </div>
+      </div>
+
+      <div class="testimonial-card glass-card featured">
+        <p>
+          “Collections improved dramatically and faculty workflows became
+          significantly easier. This became our operational backbone.”
+        </p>
+
+        <div class="author">
+          <strong>Daniel Reyes</strong>
+          <span>Chief Finance Officer</span>
+        </div>
+      </div>
+
+      <div class="testimonial-card glass-card">
+        <p>
+          “Admissions, registrar, HR, and finance now operate
+          from one system. That alone changed everything.”
+        </p>
+
+        <div class="author">
+          <strong>Angela Cruz</strong>
+          <span>School President</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+
+.testimonial-card {
+  padding: 36px;
+  border-radius: 28px;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.testimonial-card.featured {
+  transform: translateY(-20px);
+}
+
+.testimonial-card p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.92);
+}
+
+.author {
+  margin-top: 32px;
+}
+
+.author strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.author span {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 992px) {
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonial-card.featured {
+    transform: none;
+  }
+}
+</style>

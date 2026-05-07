@@ -1,0 +1,200 @@
+---
+import "../styles/global.css";
+
+const {
+  title = "AQADEMIX — Run Your Entire School From One Smart Dashboard",
+  description =
+    "Premium B2B SaaS platform for modern schools. Admissions, attendance, finance, LMS, analytics, and operations—all in one intelligent dashboard."
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="icon" type="image/png" href="/assets/images/favicon.ico" />
+    <link rel="apple-touch-icon" href="/assets/images/aqademix_smis.png" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <meta name="theme-color" content="#ffffff" />
+  </head>
+
+  <body>
+
+    <!-- BACKGROUND EFFECTS -->
+    <div class="bg-noise"></div>
+    <div class="bg-glow light-glow-1"></div>
+    <div class="bg-glow light-glow-2"></div>
+
+    <!-- PAGE CONTENT -->
+    <slot />
+
+    <!-- MODULE SCRIPTS -->
+    <script type="module">
+      import { initMotion } from "/src/scripts/motion.js";
+      import { initStoryScroll } from "/src/scripts/storyScroll.js";
+
+      initMotion();
+      initStoryScroll();
+    </script>
+
+    <!-- GLOBAL UI ENGINE (FIXED VERSION) -->
+    <script is:inline>
+      (() => {
+    
+        /* =========================
+           SAFE ELEMENT HELPERS
+        ========================= */
+    
+        const get = (id) => document.getElementById(id);
+        const qs = (sel) => document.querySelector(sel);
+        const qsa = (sel) => document.querySelectorAll(sel);
+    
+        /* =========================
+           MOBILE MENU (CRITICAL FIX)
+        ========================= */
+    
+        const initMobileMenu = () => {
+          const navbar = qs(".navbar");
+          const toggle = qs(".mobile-menu");
+          const links = qsa(".nav-links a");
+
+          if (!navbar || !toggle) return;
+
+          // prevent double-binding in Astro hydration
+          if (toggle.dataset.bound === "1") return;
+          toggle.dataset.bound = "1";
+          toggle.setAttribute("aria-expanded", "false");
+
+          const closeMenu = () => {
+            navbar.classList.remove("mobile-open");
+            toggle.setAttribute("aria-expanded", "false");
+          };
+
+          toggle.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const isOpen = navbar.classList.toggle("mobile-open");
+            toggle.setAttribute("aria-expanded", String(isOpen));
+          });
+
+          document.addEventListener("click", (e) => {
+            if (!navbar.contains(e.target)) closeMenu();
+          });
+
+          links.forEach((link) => {
+            link.addEventListener("click", closeMenu);
+          });
+        };
+    
+        /* =========================
+           NAVBAR SCROLL STATE
+        ========================= */
+    
+        const initNavbar = () => {
+          const navbar = qs(".navbar");
+          if (!navbar) return;
+    
+          const update = () => {
+            navbar.classList.toggle("is-scrolled", window.scrollY > 10);
+          };
+    
+          update();
+          window.addEventListener("scroll", update, { passive: true });
+        };
+    
+        /* =========================
+           ACTIVE LINK SYSTEM (STABLE)
+        ========================= */
+    
+        const initActiveLinks = () => {
+          const links = qsa(".nav-links a");
+          const sections = qsa("section[id]");
+    
+          if (!links.length || !sections.length) return;
+    
+          const setActive = (id) => {
+            links.forEach((link) => {
+              const href = link.getAttribute("href");
+              link.classList.toggle("active", Boolean(id) && href === `#${id}`);
+            });
+          };
+    
+          const computeActive = () => {
+            if (window.scrollY <= 10) {
+              setActive(null);
+              return;
+            }
+
+            let current = sections[0]?.id;
+    
+            sections.forEach((section) => {
+              const rect = section.getBoundingClientRect();
+    
+              if (rect.top <= window.innerHeight * 0.4) {
+                current = section.id;
+              }
+            });
+    
+            if (current) setActive(current);
+          };
+    
+          computeActive();
+          window.addEventListener("scroll", computeActive, { passive: true });
+        };
+    
+        /* =========================
+           GLASS GLOW PARALLAX
+        ========================= */
+    
+        const initGlow = () => {
+          const glows = qsa(".bg-glow");
+    
+          if (!glows.length) return;
+    
+          const update = () => {
+            const y = window.scrollY;
+    
+            glows.forEach((el, i) => {
+              const speed = i === 0 ? 0.03 : -0.02;
+              el.style.transform = `translateY(${y * speed}px)`;
+            });
+          };
+    
+          update();
+          window.addEventListener("scroll", update, { passive: true });
+        };
+    
+        /* =========================
+           INIT ALL MODULES
+        ========================= */
+    
+        const init = () => {
+          initMobileMenu();
+          initNavbar();
+          initActiveLinks();
+          initGlow();
+        };
+    
+        // run immediately (Astro-safe)
+        init();
+    
+        // fallback after full load (extra safety)
+        window.addEventListener("load", init);
+    
+      })();
+    </script>
+
+  </body>
+</html>

@@ -1,0 +1,28 @@
+<section id="modules" class="ml-0 lg:ml-64 py-28 px-6 transition-all duration-500">
+
+    <div class="container mx-auto">
+  
+      <h2 class="text-3xl font-black text-white">
+        Academic Modules
+      </h2>
+  
+      <div class="grid md:grid-cols-3 gap-6 mt-10">
+  
+        {[
+          "Enrollment System",
+          "Attendance Engine",
+          "Grading System",
+          "Faculty Panel",
+          "Parent Portal",
+          "Analytics Engine"
+        ].map((m) => (
+          <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-teal-300/40 transition cursor-pointer">
+            <p>{m}</p>
+          </div>
+        ))}
+  
+      </div>
+  
+    </div>
+  
+  </section>

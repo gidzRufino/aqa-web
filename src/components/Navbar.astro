@@ -1,0 +1,500 @@
+---
+import { getNavigation } from "../lib/queries";
+
+const navigation = await getNavigation();
+
+const navLinks: { label: string; href: string }[] = navigation?.links || [];
+---
+
+<header class="navbar-wrap">
+  <div class="container">
+    <nav class="navbar" data-navbar>
+
+      <!-- LOGO -->
+      <a href="/" class="logo">
+        <img
+          src="/assets/images/aqademix_smis.png"
+          alt="AQADEMIX Logo"
+          class="logo-img"
+        />
+      </a>
+
+      <!-- NAVIGATION -->
+      <div class="nav-links">
+        {navLinks.map((item) => (
+          <a
+            href={item.href}
+            data-nav-link
+          >
+            {item.label}
+          </a>
+        ))}
+      </div>
+
+      <!-- CTA -->
+      <div class="nav-actions">
+        <!-- <a
+          href="#contact"
+          class="cta-secondary"
+          data-demo
+        >
+          Book Demo
+        </a> -->
+
+        <a
+          href="#cta"
+          class="cta-primary"
+          data-primary
+        >
+          Request a Demo
+        </a>
+      </div>
+
+      <!-- MOBILE -->
+      <button
+        class="mobile-menu"
+        aria-label="Open menu"
+      >
+        ☰
+      </button>
+
+    </nav>
+  </div>
+</header>
+
+<style>
+/* =========================================================
+   NAVBAR WRAPPER
+========================================================= */
+
+.navbar-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  padding-top: 18px;
+}
+
+/* =========================================================
+   PREMIUM GLASS NAVBAR
+========================================================= */
+
+.navbar {
+  position: relative;
+  min-height: 82px;
+  padding: 0 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-radius: 22px;
+  overflow: hidden;
+
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+
+  box-shadow:
+    0 10px 35px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255,255,255,0.9);
+
+  transition: all 0.35s ease;
+}
+
+/* top glossy reflection */
+.navbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.55) 0%,
+    rgba(255,255,255,0.08) 35%,
+    transparent 100%
+  );
+
+  z-index: 0;
+}
+
+/* subtle brand glow */
+.navbar::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 22px;
+  pointer-events: none;
+
+  background: linear-gradient(
+    135deg,
+    rgba(0, 229, 255, 0.06),
+    rgba(124, 92, 255, 0.04)
+  );
+
+  z-index: 0;
+}
+
+/* ensure content stays above glass effects */
+.navbar > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================================================
+   SCROLLED STATE
+========================================================= */
+
+.navbar.is-scrolled {
+  min-height: 72px;
+
+  background: rgba(255, 255, 255, 0.84);
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 20px 50px rgba(15, 23, 42, 0.08),
+    0 0 0 1px rgba(0, 229, 255, 0.06),
+    inset 0 1px 0 rgba(255,255,255,0.95);
+}
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.logo-img {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+
+  filter:
+    drop-shadow(0 0 10px rgba(0, 229, 255, 0.18));
+
+  transition: all 0.3s ease;
+}
+
+.logo:hover .logo-img {
+  transform: scale(1.04);
+
+  filter:
+    drop-shadow(0 0 18px rgba(0, 229, 255, 0.28));
+}
+
+/* =========================================================
+   NAV LINKS
+========================================================= */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-links a {
+  position: relative;
+
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #475569;
+  text-decoration: none;
+
+  transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #0f172a;
+}
+
+/* underline */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+
+  width: 0%;
+  height: 2px;
+  border-radius: 999px;
+
+  background: linear-gradient(
+    135deg,
+    #00e5ff,
+    #7c5cff
+  );
+
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* active state */
+.nav-links a.active {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.nav-links a.active::after {
+  width: 100%;
+}
+
+.nav-links a.active::before {
+  content: "";
+  position: absolute;
+  inset: -8px -14px;
+
+  border-radius: 14px;
+
+  background: rgba(255,255,255,0.55);
+  border: 1px solid rgba(255,255,255,0.7);
+
+  box-shadow:
+    0 8px 20px rgba(15,23,42,0.04);
+
+  z-index: -1;
+}
+
+/* =========================================================
+   CTA CONTAINER
+========================================================= */
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* =========================================================
+   BASE CTA
+========================================================= */
+
+.cta-primary,
+.cta-secondary {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 11px 18px;
+  border-radius: 14px;
+
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+
+  cursor: pointer;
+  user-select: none;
+  overflow: hidden;
+
+  transition: all 0.3s ease;
+}
+
+/* =========================================================
+   SECONDARY CTA
+========================================================= */
+
+.cta-secondary {
+  color: #0f172a;
+
+  background: rgba(255,255,255,0.6);
+  border: 1px solid rgba(255,255,255,0.8);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 8px 24px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+.cta-secondary:hover {
+  transform: translateY(-2px);
+
+  background: rgba(255,255,255,0.82);
+
+  box-shadow:
+    0 14px 32px rgba(15, 23, 42, 0.08);
+}
+
+/* =========================================================
+   PRIMARY CTA
+========================================================= */
+
+.cta-primary {
+  color: #ffffff;
+
+  background: linear-gradient(
+    135deg,
+    #00d9ff,
+    #7c5cff
+  );
+
+  border: 1px solid rgba(255,255,255,0.2);
+
+  box-shadow:
+    0 14px 34px rgba(0, 229, 255, 0.22),
+    0 8px 24px rgba(124, 92, 255, 0.12);
+}
+
+.cta-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.22),
+    transparent
+  );
+
+  transform: translateX(-100%);
+  transition: 0.7s ease;
+}
+
+.cta-primary:hover::before {
+  transform: translateX(100%);
+}
+
+.cta-primary:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 22px 50px rgba(0, 229, 255, 0.28),
+    0 12px 28px rgba(124, 92, 255, 0.18);
+}
+
+/* =========================================================
+   CTA BADGE
+========================================================= */
+
+.cta-badge {
+  font-size: 0.68rem;
+  font-weight: 600;
+
+  padding: 4px 8px;
+  border-radius: 999px;
+
+  background: rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.15);
+
+  backdrop-filter: blur(10px);
+}
+
+/* =========================================================
+   CTA STATES
+========================================================= */
+
+.cta-primary:active,
+.cta-secondary:active {
+  transform: scale(0.98);
+}
+
+.cta-emphasis {
+  transform: scale(1.03);
+}
+
+.cta-urgent {
+  animation: pulseGlow 1.8s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 0 rgba(0, 229, 255, 0.15);
+  }
+
+  50% {
+    box-shadow:
+      0 0 35px rgba(0, 229, 255, 0.35),
+      0 0 70px rgba(124, 92, 255, 0.18);
+  }
+
+  100% {
+    box-shadow: 0 0 0 rgba(0, 229, 255, 0.15);
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+.mobile-menu {
+  display: none;
+  background: transparent;
+  border: none;
+
+  font-size: 1.5rem;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 992px) {
+  .nav-links,
+  .nav-actions {
+    display: none;
+  }
+
+  .navbar.mobile-open {
+    overflow: visible;
+  }
+
+  .navbar.mobile-open .nav-links {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    right: 0;
+    z-index: 20;
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px;
+
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+      0 16px 40px rgba(15, 23, 42, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .navbar.mobile-open .nav-links a {
+    font-size: 1rem;
+    padding: 6px 2px;
+  }
+
+  .navbar.mobile-open .nav-links a::after {
+    bottom: -2px;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+
+  .navbar {
+    min-height: 74px;
+    padding: 0 18px;
+  }
+
+  .logo-img {
+    height: 34px;
+  }
+}
+</style>

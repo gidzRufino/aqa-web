@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+
+/* ========================================
+GLOBAL RESET
+======================================== */
+
+:root {
+  /* LIGHT BASE */
+  --bg: #f8fafc;
+  --surface: rgba(255,255,255,0.8);
+
+  /* TEXT */
+  --text: #0f172a;
+  --muted: #475569;
+
+  /* BRAND (FROM YOUR LOGO) */
+  --primary: #00e5ff;      /* cyan */
+  --secondary: #7c5cff;    /* violet */
+
+  /* UI */
+  --border: rgba(15, 23, 42, 0.08);
+  --glass: rgba(255,255,255,0.7);
+
+  /* GLOW */
+  --glow-cyan: rgba(0, 229, 255, 0.18);
+  --glow-purple: rgba(124, 92, 255, 0.15);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ========================================
+CONTAINER
+======================================== */
+
+.container {
+  width: min(1200px, 92%);
+  margin: auto;
+}
+
+/* ========================================
+BACKGROUND SYSTEM
+======================================== */
+
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  z-index: -3;
+  pointer-events: none;
+}
+
+.glow-1 {
+  background: var(--glow-cyan);
+  top: -120px;
+  left: -120px;
+  filter: blur(140px);
+}
+
+.glow-2 {
+  background: var(--glow-purple);
+  right: -160px;
+  top: 25%;
+  filter: blur(160px);
+}
+
+/* subtle noise texture */
+.bg-noise {
+  position: fixed;
+  inset: 0;
+  background-image: url("https://www.transparenttextures.com/patterns/cubes.png");
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: -3;
+}
+
+/* soft brand glow (matches logo colors) */
+.bg-glow {
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: -2;
+}
+
+.light-glow-1 {
+  background: var(--glow-cyan);
+  top: -150px;
+  left: -120px;
+}
+
+.light-glow-2 {
+  background: var(--glow-purple);
+  right: -150px;
+  top: 20%;
+}
+/* ========================================
+TYPOGRAPHY
+======================================== */
+
+h1, h2, h3, h4 {
+  line-height: 1.1;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.section-subtitle {
+  color: var(--muted);
+  font-size: 1.05rem;
+  max-width: 700px;
+  margin-top: 1rem;
+}
+
+/* ========================================
+BUTTONS
+======================================== */
+
+.btn-primary {
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    var(--secondary)
+  );
+  color: white;
+  box-shadow: 0 12px 30px rgba(0, 229, 255, 0.25);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: white;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  border-color: rgba(255,255,255,0.2);
+}
+
+/* ========================================
+GLASS CARD
+======================================== */
+
+.glass-card {
+  background: rgba(255,255,255,0.75);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+}
+
+/* ========================================
+SECTION SPACING
+======================================== */
+
+section {
+  padding: 135px 0;
+}
+
+/* ========================================
+RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+  section {
+    padding: 80px 0;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* subtle hover lift */
+.glass-card,
+.feature-card,
+.metric-box,
+.process-card,
+.testimonial-card {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.glass-card:hover,
+.feature-card:hover,
+.metric-box:hover,
+.process-card:hover,
+.testimonial-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+}
+
+/* STORY SECTIONS BASE */
+.story-section {
+  opacity: 0.4;
+  transform: translateY(60px) scale(0.98);
+  transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ACTIVE SECTION (CENTER OF STORY) */
+.story-section.in-view {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* NAV ACTIVE STATE */
+.nav-links a.active {
+  color: #0f172a;
+  font-weight: 700;
+  position: relative;
+}
+
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* SOFT SECTION DEPTH */
+section {
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.bg-glow {
+  transition: transform 0.2s ease-out;
+}

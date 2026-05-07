@@ -1,0 +1,579 @@
+<section class="hero-slider">
+  <div class="slider" id="slider">
+
+    <!-- ===================== CHAPTER 01 — HERO (FIXED) ===================== -->
+    <div class="slide active">
+
+      <div class="media">
+        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2000&q=80" />
+      </div>
+
+      <div class="overlay hero">
+
+        <div class="scene-tag">CHAPTER 01 — VISION</div>
+
+        <h1>
+          Run Your Entire School
+          <span>From One Intelligent System</span>
+        </h1>
+
+        <p>
+          Admissions, LMS, payroll, grading, and analytics unified into one scalable platform.
+        </p>
+
+        <div class="cta">
+          <button class="primary">Start Free Trial</button>
+          <button class="secondary">Watch Demo</button>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ===================== CHAPTER 02 ===================== -->
+    <div class="slide">
+
+      <div class="media">
+        <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=2000&q=80" />
+      </div>
+
+      <div class="overlay">
+        <div class="scene-tag">CHAPTER 02 — PROBLEM</div>
+        <h2>Schools are fragmented</h2>
+        <p>Multiple disconnected systems slow down operations and create inconsistent data.</p>
+      </div>
+
+    </div>
+
+    <!-- ===================== CHAPTER 03 ===================== -->
+    <div class="slide">
+
+      <div class="media">
+        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=2000&q=80" />
+      </div>
+
+      <div class="overlay">
+        <div class="scene-tag">CHAPTER 03 — SOLUTION</div>
+        <h2>One unified system</h2>
+        <p>A centralized SaaS platform connecting all operations in real time.</p>
+      </div>
+
+    </div>
+
+    <!-- ===================== CHAPTER 04 ===================== -->
+    <div class="slide">
+
+      <div class="media">
+        <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=2000&q=80" />
+      </div>
+
+      <div class="overlay">
+        <div class="scene-tag">CHAPTER 04 — TRUST</div>
+        <h2>Trusted by institutions</h2>
+        <p>Schools rely on our system for daily operations and analytics.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== STYLES ===================== -->
+<style>
+/* ===================================================== */
+/* HERO SLIDER — FULL UPDATED STYLE */
+/* Premium Gradient + Glass + Cinematic Slides */
+/* ===================================================== */
+
+
+/* ===================================================== */
+/* HERO SLIDER BASE */
+/* ===================================================== */
+
+.hero-slider {
+  height: 80vh;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 0;
+
+  /* PREMIUM MULTI-LAYER GRADIENT BACKGROUND */
+  /* background:
+    radial-gradient(
+      circle at 10% 20%,
+      rgba(59, 130, 246, 0.14),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(124, 58, 237, 0.14),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 50% 80%,
+      rgba(255, 255, 255, 0.85),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 72% 60%,
+      rgba(236, 72, 153, 0.06),
+      transparent 42%
+    ),
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #f8fafc 18%,
+      #eef2ff 42%,
+      #f1f5f9 68%,
+      #f8fbff 82%,
+      #ffffff 100%
+    ); */
+
+  border-bottom: 1px solid rgba(255,255,255,0.7);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.8),
+    inset 0 -80px 120px rgba(255,255,255,0.10);
+}
+
+
+/* ===================================================== */
+/* GLASS LIGHT LAYER */
+/* ===================================================== */
+
+.hero-slider::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.22),
+      rgba(255,255,255,0.06)
+    );
+
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  z-index: 1;
+}
+
+
+/* ===================================================== */
+/* CINEMATIC LIGHT BLOOM */
+/* ===================================================== */
+
+.hero-slider::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(255,255,255,0.55),
+      transparent 60%
+    );
+
+  filter: blur(100px);
+  opacity: 0.75;
+
+  z-index: 0;
+
+  animation: premiumGlow 14s ease-in-out infinite;
+}
+
+@keyframes premiumGlow {
+  0%, 100% {
+    transform: scale(1) translateY(0px);
+    opacity: 0.55;
+  }
+
+  50% {
+    transform: scale(1.08) translateY(-20px);
+    opacity: 0.85;
+  }
+}
+
+
+/* ===================================================== */
+/* SLIDER STAGE */
+/* ===================================================== */
+
+.slider {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+
+/* ===================================================== */
+/* SLIDE CORE */
+/* ===================================================== */
+
+.slide {
+  position: absolute;
+  inset: 0;
+
+  opacity: 0;
+  transform: scale(1.08);
+
+  transition:
+    opacity 1.3s cubic-bezier(.2,.8,.2,1),
+    transform 1.6s cubic-bezier(.2,.8,.2,1);
+
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 2;
+}
+
+.slide.exit-left {
+  opacity: 0;
+  transform: scale(1.03) translateX(-60px);
+}
+
+.slide.exit-right {
+  opacity: 0;
+  transform: scale(1.03) translateX(60px);
+}
+
+
+/* ===================================================== */
+/* MEDIA BACKGROUND */
+/* ===================================================== */
+
+.media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  transform: scale(1.12);
+  transition: transform 7s ease;
+}
+
+.slide.active .media img {
+  transform: scale(1);
+}
+
+.media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      circle at 50% 35%,
+      rgba(255,255,255,0.04),
+      transparent 55%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(15,23,42,0.08),
+      rgba(15,23,42,0.35)
+    );
+
+  pointer-events: none;
+}
+
+
+/* ===================================================== */
+/* GLASS CONTENT PANEL */
+/* ===================================================== */
+
+.overlay {
+  position: absolute;
+  left: 60px;
+  bottom: 50px;
+
+  max-width: 620px;
+  padding: 28px 34px 34px;
+
+  background: rgba(255,255,255,0.10);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 22px;
+
+  box-shadow:
+    0 30px 100px rgba(0,0,0,0.12),
+    inset 0 1px 0 rgba(255,255,255,0.22);
+
+  color: white;
+
+  transform: translateY(30px);
+  opacity: 0;
+
+  transition:
+    transform 1s ease,
+    opacity 1s ease;
+}
+
+.slide.active .overlay {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+
+/* ===================================================== */
+/* HERO FIRST SLIDE */
+/* ===================================================== */
+
+.overlay.hero {
+  top: 50%;
+  bottom: auto;
+
+  max-width: 760px;
+  padding: 32px 42px 42px;
+
+  transform: translateY(-50%);
+}
+
+.slide.active .overlay.hero {
+  transform: translateY(-50%);
+}
+
+
+/* ===================================================== */
+/* TYPOGRAPHY */
+/* ===================================================== */
+
+h1,
+h2 {
+  margin: 0;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+.overlay.hero h1 {
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  line-height: 1.08;
+  max-width: 700px;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+}
+
+span {
+  background: linear-gradient(
+    135deg,
+    #2563eb,
+    #7c3aed
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+p {
+  margin-top: 14px;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.92);
+  max-width: 600px;
+}
+
+.overlay.hero p {
+  font-size: 1.02rem;
+  line-height: 1.8;
+  margin-top: 14px;
+}
+
+
+/* ===================================================== */
+/* SCENE TAG */
+/* ===================================================== */
+
+.scene-tag {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  color: rgba(255,255,255,0.78);
+  margin-bottom: 10px;
+}
+
+
+/* ===================================================== */
+/* CTA BUTTONS */
+/* ===================================================== */
+
+.cta {
+  margin-top: 24px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.primary {
+  background: linear-gradient(
+    135deg,
+    #2563eb,
+    #7c3aed
+  );
+
+  color: white;
+  padding: 14px 22px;
+
+  border: none;
+  border-radius: 12px;
+
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.secondary {
+  background: rgba(255,255,255,0.14);
+  color: white;
+
+  padding: 14px 22px;
+
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.20);
+
+  cursor: pointer;
+}
+
+
+/* ===================================================== */
+/* TABLET */
+/* ===================================================== */
+
+@media (max-width: 1024px) {
+  .overlay {
+    left: 40px;
+    bottom: 40px;
+  }
+
+  .overlay.hero {
+    max-width: 640px;
+  }
+
+  .overlay.hero h1 {
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+  }
+}
+
+
+/* ===================================================== */
+/* MOBILE */
+/* ===================================================== */
+
+@media (max-width: 768px) {
+  .hero-slider {
+    min-height: 90vh;
+  }
+
+  .overlay {
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+
+    max-width: unset;
+    padding: 20px 22px 24px;
+  }
+
+  .overlay.hero {
+    top: auto;
+    bottom: 20px;
+
+    left: 20px;
+    right: 20px;
+
+    max-width: unset;
+    padding: 22px 24px 26px;
+
+    transform: none;
+  }
+
+  .slide.active .overlay.hero {
+    transform: none;
+  }
+
+  .overlay.hero h1 {
+    font-size: clamp(2rem, 8vw, 3rem);
+    line-height: 1.12;
+    max-width: 100%;
+  }
+
+  h2 {
+    font-size: clamp(1.8rem, 6vw, 2.2rem);
+  }
+
+  .cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .primary,
+  .secondary {
+    width: 100%;
+    text-align: center;
+  }
+}
+</style>
+
+<!-- ===================== SCROLL CAMERA SCRIPT ===================== -->
+<script>
+  const slides = document.querySelectorAll(".slide");
+  
+  let index = 0;
+  let interval;
+  let paused = false;
+  
+  /* SWITCH SLIDE */
+  function goTo(next) {
+    slides.forEach((slide, i) => {
+      slide.classList.remove("active", "exit-left", "exit-right");
+  
+      if (i === index) {
+        slide.classList.add("exit-left");
+      }
+  
+      if (i === next) {
+        slide.classList.add("active");
+      }
+    });
+  
+    index = next;
+  }
+  
+  /* AUTO PLAY */
+  function start() {
+    interval = setInterval(() => {
+      if (!paused) {
+        let next = (index + 1) % slides.length;
+        goTo(next);
+      }
+    }, 4500);
+  }
+  
+  /* PAUSE ON HOVER */
+  const slider = document.querySelector(".slider");
+  
+  slider.addEventListener("mouseenter", () => paused = true);
+  slider.addEventListener("mouseleave", () => paused = false);
+  
+  /* INIT */
+  start();
+  </script>
